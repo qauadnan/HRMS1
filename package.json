@@ -1,0 +1,21 @@
+{
+  "name": "hnl-hrms-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prepare-sites-build.mjs",
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "build:vercel": "vite build"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@vitejs/plugin-react": "5.0.4",
+    "lucide-react": "^1.96.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "vite": "6.4.6"
+  }
+}

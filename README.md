@@ -1,0 +1,43 @@
+# HNL HRMS — Attendance & Leave review
+React/Vite prototype of Section 1.4, preserving the home dashboard and shared HRMS navigation.
+
+## Review workflow
+- Begin on Daily attendance. Select a date and department; open an employee record to see original channel-tagged punches, effective corrections, roster, leave charge and derived overtime.
+- Capture a simulated biometric, facial, web, mobile or geofence punch. The employee/date key remains unique; duplicate events and outside-geofence demo punches are rejected.
+- HR Admin can change a dated roster, configure same-day shift templates, holidays, leave types and entitlement, carry-forward, encashment, sandwich treatment, OT eligibility and multipliers. A shift-swap request exchanges two different dated assignments in the same department after HOD approval.
+- Use Employee review to submit leave, regularization, time change, WFH, out-of-office, travel or shift swap. Manager and HOD review identities are scoped to assigned owners. A non-existent designated team falls back to the direct manager. Workflow snapshots the two-level route and retains the decision history. Choose Engineering Team A Manager then Engineering HOD to approve the initial Bilal Ahmed missing-checkout request.
+- Review leave calendar, ledger and annual leave plan. The leave request preview shows roster-aware chargeable dates. Rotating off-days always remain off; optional fixed-roster sandwich charging is demonstrated separately.
+- Overtime & timesheets shows the period-based, read-only payroll feed, including compensatory credit and separate payable OT. Project allocations cannot exceed the same daily record's worked hours. Reports generate trends and compliance gaps across the selected scope.
+- Local demo records are persisted in this browser. Reset restores the seed data.
+
+## Assumptions / future production work
+All people, punches, entitlement values, rates, eligibility departments, prior-year balance, holidays and routing assignments are fictional. The example fixed-roster sandwich rule counts an intervening weekly off once only when enabled; rotating off-days and holidays are excluded. Eligible overtime is routed to compensation or pay, not both. Same-day shift windows are supported; overnight attribution, effective-dated policy versions, corrections after payroll closure, actual holiday/leave rules and statutory treatment require HNL approval and backend implementation. Approval scoping is a UI simulation, not real authentication or authorization. Actual ZKTeco uFace800 Plus, mobile/geofence and payroll integrations, persistent database constraints, real audit security, and company-approved role access are not connected. The browser-local data is not a production source of truth.
+
+## Development
+- npm run build
+- npm run test:sites
+- node --test tests/dashboard-data.test.mjs tests/attendance-data.test.mjs
+
+The attendance model is in src/data/attendance.js and the review UI in src/components/Attendance.jsx; source access and site deployment are maintained by Sites.
+
+## Payroll & Compensation review
+
+The default route is the Payroll & Compensation workspace. This is a standalone, interactive review prototype, cloned from the existing attendance review. Sample period: December 2026, attendance cutoff December 24. The shared attendance data model supplies daily records, leave and overtime; payroll uses a read-only snapshot and records explicitly authorized adjustments. Fixed and variable runs use distinct cycles. Approval, disbursement, payroll grids, settlement events, and Oracle/bank readiness are simulated locally. The sample company, grade, currency and statutory profiles are illustrative; actual HR/Finance policies are required before production. Separate deployments and offline files do not share browser-local data. No production personal information, finance integrations, or authentication are enabled.
+
+Run `node --test tests/payroll-data.test.mjs` for core payroll rules, `npm run build` for the frontend, and `node scripts/make-offline-review.mjs <output.html>` to export a single-file offline review.
+
+## Talent Acquisition review (Section 1.2)
+
+Default module is the Talent Acquisition workspace. It retains the shared home, Attendance and Payroll screens, and uses the same local payroll grade-policy key for offer suggestions inside this prototype. All identity references and sample records are fictional. The approval chain, Gender Balance Form applicability, compensation structure, and probation periods are illustrative pending HNL HR and Finance sign-off. Candidate stage, actor/time audit, requisition budget gates, offer approval/acceptance/rejection, verification, employee gate, onboarding and auto-confirmation can be exercised locally using the role switch and demo date. External identity/criminal/credit verification, AI matching, career portals, calendar/meeting APIs, recordings, e-signatures, OCR, email, asset allocation, and learning integrations are simulated; no real documents or employee records are created. Separate hosted sites and offline files do not share localStorage. Use fictional data only. `node --test tests/talent-data.test.mjs` tests the principal gates. Browser visual QA requires the managed preview relay.
+
+## Employee Records & Administration (Section 1.3)
+
+Default module is the Employee Records & Administration workspace. The previous home, Attendance, Payroll, and Talent Acquisition screens remain available. In this private review prototype, all names, credentials, assets, document and expense records are fictional. Employment state is a projection from the initial employee profile and approved effective-dated events; original records and audit history are retained. Sample lifecycle approval is HOD → HR Admin; sample letter approvals use HR Admin and Finance for financial letters. ID, SIM and fuel credentials are derived automatically from verified onboarding, entitlement and effective separation. The same local asset register references accepted-offer allocation requests and effective offboarding returns. Letter drafts are generated and archived with version history; downloads are watermarked demo HTML; actual approved letter signing, OCR, file storage, physical credentials, real HR/Finance identities, travel policy, reimbursements, and Finance APIs are not connected. Expense references are read-only. The local prototype passes eligible TA source records, asset-benefit references and approved separation events between included modules through browser-local demo data. It does not synchronize between separately hosted URLs/offline files, does not change the real employee master or real payroll, and does not include production authorization. Formal Section 1.3 specification is pending; validate all policies and integration contracts with HR, Finance, Administration and IT.
+
+Run `node --test tests/employee-records.test.mjs` to verify the main lifecycle and administration gates, `npm run build` for frontend build, and `node scripts/make-offline-review.mjs <output.html>` to produce a standalone review.
+
+## Analytics & Reports review (Platform §2.1)
+
+Default route is Analytics & Reports. The role switch demonstrates CEO, HR Management, HOD and direct-manager scopes, all using a shared local source adapter. Effective-dated headcount and attrition reconcile to employee records, recruitment consumes TA records, payroll cost uses December projections or locked local payroll runs in separate currencies, and attendance reads unique derived attendance-days. Reporting periods and workforce dimensions filter the scoped records; candidate/position results are withheld when dimensions are not available. Supplementary historical separations, age/gender, appraisal, engagement, learning and succession are fictional. Predictive scenarios are illustrative and aggregate, not trained decision models; small cohorts are suppressed. PDF, XLSX, CSV, Power BI import CSV, and example API JSON are generated in the browser. Schedules are browser-local configuration with manual run, pause and removal; no real scheduled worker or email delivery. Role restrictions are review simulations, not production authorization. Separate deployments and offline files do not share browser storage. Production implementation needs authenticated role-scoped APIs, company/BU reporting hierarchies, actual source adapters, scheduled background jobs and validated AI governance.
+
+Run `node --test tests/analytics-data.test.mjs` for analytics scope, reconciliation, suppression and export checks, or `node --test tests/*.test.mjs` for all module tests.
